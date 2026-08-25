@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך סיבוטה היוקרתי | Sivota Deamaris Hotel Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Assistant & Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ionian: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        },
+                        sand: '#fef3c7',
+                        luxury: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Assistant', 'Rubik', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Assistant', 'Rubik', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+        }
+        .active-tab {
+            background-color: #0891b2;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(8, 145, 178, 0.4);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0891b2;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header Hero Banner -->
+    <header class="relative bg-gradient-to-r from-slate-900 via-ionian-900 to-slate-900 border-b border-slate-800 pt-8 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ionian-500/10 text-ionian-500 border border-ionian-500/20 text-xs font-semibold mb-3">
+                        <i class="fa-solid font-bold fa-hotel"></i> מלון הבסיס: Sivota Deamaris Luxury Boutique Hotel
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">
+                        חופשת VIP בסיבוטה, יוון 🇬🇷
+                    </h1>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                        מדריך מותאם אישית ל-4 לילות: החופים היפים ביותר, השכרת סירות מנוע ללא רישיון קרוב למלון, ומסעדות החובה באזור.
+                    </p>
+                </div>
+
+                <!-- Quick Stats Badges -->
+                <div class="grid grid-cols-3 gap-3 w-full md:w-auto">
+                    <div class="glass-card p-3 rounded-xl text-center min-w-[90px]">
+                        <span class="block text-ionian-500 font-extrabold text-xl">10+</span>
+                        <span class="text-xs text-slate-400">חופים מטורפים</span>
+                    </div>
+                    <div class="glass-card p-3 rounded-xl text-center min-w-[90px]">
+                        <span class="block text-amber-400 font-extrabold text-xl">2</span>
+                        <span class="text-xs text-slate-400">חברות סירה מומלצות</span>
+                    </div>
+                    <div class="glass-card p-3 rounded-xl text-center min-w-[90px]">
+                        <span class="block text-emerald-400 font-extrabold text-xl">5</span>
+                        <span class="text-xs text-slate-400">מסעדות חובה</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Quick Summary -->
+            <div class="mt-6 p-4 rounded-xl glass-card flex flex-wrap items-center justify-between gap-4 border-r-4 border-ionian-500">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-ionian-600/20 text-ionian-500 flex items-center justify-center font-bold text-lg">
+                        📍
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">מיקום המלון: מפרץ Karvouno, סיבוטה</h2>
+                        <p class="text-xs text-slate-400">כ-8 דקות הליכה מחוף קרבונו | כ-2 דקות נסיעה / 12 דקות הליכה מנמל סיבוטה והסירות</p>
+                    </div>
+                </div>
+                <a href="https://www.booking.com/hotel/gr/sivota-deamaris-small-luxury-subota.he.html" target="_blank" rel="noopener noreferrer" class="text-xs bg-slate-800 hover:bg-slate-700 text-ionian-500 px-4 py-2 rounded-lg transition-colors border border-slate-700 flex items-center gap-2">
+                    <span>עמוד המלון ב-Booking</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs & Search Controls -->
+    <div class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <!-- Navigation Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+                <button onclick="switchTab('beaches')" id="tab-beaches" class="tab-btn active-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                    <span>החופים (וואוו!)</span>
+                </button>
+                <button onclick="switchTab('boats')" id="tab-boats" class="tab-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-ship"></i>
+                    <span>השכרת סירה ללא סקיפר</span>
+                </button>
+                <button onclick="switchTab('restaurants')" id="tab-restaurants" class="tab-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>מסעדות חובה</span>
+                </button>
+                <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>תוכנית ל-4 ימים</span>
+                </button>
+            </div>
+
+            <!-- Live Search Bar -->
+            <div class="relative w-full sm:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="חפש חוף, מסעדה, סירה..." class="w-full bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 rounded-xl pr-9 pl-4 py-1.5 text-xs focus:outline-none focus:border-ionian-500 transition-colors">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+
+        <!-- ==================== TAB 1: BEACHES ==================== -->
+        <section id="content-beaches" class="tab-content">
+            
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-1">החופים השווים ביותר בסיבוטה</h2>
+                    <p class="text-xs text-slate-400">חולק עבורך לפי מרחק הגעה מהמלון Sivota Deamaris</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterBeaches('all')" id="beach-filter-all" class="beach-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ionian-600 text-white">הכל</button>
+                    <button onclick="filterBeaches('walk')" id="beach-filter-walk" class="beach-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">🚶‍♂️ בהליכה קצרה</button>
+                    <button onclick="filterBeaches('drive')" id="beach-filter-drive" class="beach-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">🚗 בנסיעה קצרה (3-12 דק')</button>
+                    <button onclick="filterBeaches('boat')" id="beach-filter-boat" class="beach-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">🚤 בסירה בלבד (חובה!)</button>
+                </div>
+            </div>
+
+            <!-- Beaches Grid -->
+            <div id="beachesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Beach 1: Karvouno (Walk) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="walk" data-name="חוף קרבונו karvouno beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Karvouno Beach" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-emerald-500/90 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚶‍♂️ 5-8 דק' הליכה מהמלון!
+                            </span>
+                            <button onclick="toggleFavorite('Karvouno')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-Karvouno"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף קרבונו (Karvouno Beach)</h3>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">חוף מוסדר</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                החוף הקרוב ביותר למלון שלכם! מפרץ ירוק, שקט וקלאסי עם מים צלולים כריסטל ללא גלים. בחוף יש מיטות שיזוף מפנקות, מסעדת שקטה מצוינת ואווירה רגועה ויוקרתית.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-water text-ionian-500"></i> מים רגועים, חלוקי נחל/חול</span>
+                        <span class="text-ionian-400 font-semibold">הכי נוח מהמלון</span>
+                    </div>
+                </div>
+
+                <!-- Beach 2: Bella Vraka (Walk/Short Walk) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="walk" data-name="חוף בלה וראקה bella vraka beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Bella Vraka" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-emerald-500/90 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚶‍♂️ 12-15 דק' הליכה מהמלון
+                            </span>
+                            <button onclick="toggleFavorite('BellaVraka')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-BellaVraka"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף בלה וראקה (Bella Vraka)</h3>
+                                <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-1 rounded border border-amber-500/30">אייקוני וייחודי⭐</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                אחד החופים המפורסמים והמצולמים ביותר ביוון! לשון חול המאפשרת לחצות ברגל בתוך מים רדודים (עד הברכיים) מחוף היבשת אל האי Mourtemeno.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-person-walking-water text-ionian-500"></i> מומלץ להביא נעלי מים</span>
+                        <span class="text-amber-400 font-semibold">ללא קיוסק - קחו מים!</span>
+                    </div>
+                </div>
+
+                <!-- Beach 3: Pisina / Blue Lagoon (Boat Only) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between border-2 border-ionian-500/30" data-category="boat" data-name="חוף פיסינה הלגונה הכחולה pisina blue lagoon">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=800&q=80" alt="Pisina Beach" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-ionian-500 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚤 בסירה בלבד (חובה!)
+                            </span>
+                            <button onclick="toggleFavorite('Pisina')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-Pisina"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף פיסינה / הלגונה הכחולה (Pisina)</h3>
+                                <span class="text-xs bg-ionian-500/20 text-ionian-300 px-2 py-1 rounded border border-ionian-500/30">וואוו 10/10!🔥</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                שמו פיסינה פירושו "בריכה" ביוונית – והמים שם אכן נראים כמו בריכה אלקטרית שקופה מוקפת מצוקים ירוקים. נמצא באי Agios Nikolaos. הגישה אך ורק בסירה ששוכרים!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-water text-ionian-400"></i> מים בטורקיז מהפנט</span>
+                        <span class="text-ionian-400 font-semibold">חוויית שיא בשייט</span>
+                    </div>
+                </div>
+
+                <!-- Beach 4: Mikri Ammos (Drive) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="drive" data-name="חוף מיקרי אמוס mikri ammos beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80" alt="Mikri Ammos" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚗 8 דק' נסיעה (3.5 ק"מ)
+                            </span>
+                            <button onclick="toggleFavorite('MikriAmmos')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-MikriAmmos"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף מיקרי אמוס (Mikri Ammos)</h3>
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-1 rounded border border-purple-500/30">טרנדי & ביץ' בר</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                חוף קטן ומטריף המוקף בסלעים ומים ירוקים-כחולים עמוקים. בחוף פועל ביץ' בר מושקע עם קוקטיילים, מוזיקה מעולה ומיטות שיזוף מפנקות. מתאים לאווירה תגוסה ויוקרתית.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-cocktail text-purple-400"></i> ביץ' בר & קוקטיילים</span>
+                        <span class="text-slate-300 font-semibold">חניה במקום</span>
+                    </div>
+                </div>
+
+                <!-- Beach 5: Mega Ammos (Drive) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="drive" data-name="חוף מגה אמוס mega ammos beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1520942702018-080b813e666c?auto=format&fit=crop&w=800&q=80" alt="Mega Ammos" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚗 6 דק' נסיעה (2.5 ק"מ)
+                            </span>
+                            <button onclick="toggleFavorite('MegaAmmos')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-MegaAmmos"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף מגה אמוס (Mega Ammos)</h3>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">החוף הגדול</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                החוף הגדול והמאורגן באזור. מים צלולים וקרירים, חלוקי נחל קטנים, אפשרויות לספורט ימי (סאפ/קאיאק) ומבחר טברנות מצוינות ממש על המים.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-umbrella text-ionian-500"></i> מגוון מיטות שיזוף & ספורט ימי</span>
+                        <span class="text-emerald-400 font-semibold">מעולה לצהריים</span>
+                    </div>
+                </div>
+
+                <!-- Beach 6: Agia Paraskevi (Drive) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="drive" data-name="חוף אגיה פרסקבי agia paraskevi beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Agia Paraskevi" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚗 12 דק' נסיעה (6 ק"מ)
+                            </span>
+                            <button onclick="toggleFavorite('AgiaParaskevi')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-AgiaParaskevi"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף אגיה פרסקבי (Agia Paraskevi)</h3>
+                                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded border border-emerald-500/30">אי ציורי ממול ⛪</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                חוף גלויה יפהפה! מול החוף במרחק שחייה קצר עומד אי קטן וציורי ועליו כנסייה יפהפייה (Agia Paraskevi). מים חמימים, שקטים וצלולים במיוחד.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-church text-amber-400"></i> אי עם כנסייה שניתן לשחות אליו</span>
+                        <span class="text-slate-300 font-semibold">נוף פסטורלי</span>
+                    </div>
+                </div>
+
+                <!-- Beach 7: Diapori & Caves (Boat Only) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between border-2 border-ionian-500/30" data-category="boat" data-name="מערות דיאפורי diapori caves">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc23?auto=format&fit=crop&w=800&q=80" alt="Diapori Caves" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-ionian-500 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚤 בסירה בלבד
+                            </span>
+                            <button onclick="toggleFavorite('Diapori')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-Diapori"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">מערת דיאפורי (Diapori Caves)</h3>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">שנורקלינג מושלם</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                מערה ימית מרהיבה ומעבר מים מוגן בין האיים. המים נוצצים בזוהר כחול-זוהר מבפנים – חובה להיכנס עם הסירה/בשחייה עם שנורקל ולצלם!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-camera text-ionian-400"></i> תמונות משגעות</span>
+                        <span class="text-ionian-400 font-semibold">עוצרים בשייט</span>
+                    </div>
+                </div>
+
+                <!-- Beach 8: Zavia Beach (Drive) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="drive" data-name="חוף זביה zavia beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?auto=format&fit=crop&w=800&q=80" alt="Zavia Beach" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚗 4 דק' נסיעה (1.8 ק"מ)
+                            </span>
+                            <button onclick="toggleFavorite('Zavia')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-Zavia"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף זביה (Zavia Beach)</h3>
+                                <span class="text-xs bg-emerald-600/20 text-emerald-400 px-2 py-1 rounded border border-emerald-600/30">צל טבעי מטורף</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                מפרץ ירוק שקט שבו מטעי הזיתים מגיעים כמעט עד נגיעה במים! המים קרירים ומרעננים במיוחד בשל מעיינות מתוקים תת-קרקעיים המפכפכים אל הים.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-tree text-emerald-400"></i> מטעי זיתים וצל טבעי</span>
+                        <span class="text-slate-300 font-semibold">אווירה פסטורלית</span>
+                    </div>
+                </div>
+
+                <!-- Beach 9: Gallikos Molos (Walk) -->
+                <div class="beach-card glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between" data-category="walk" data-name="חוף גליקוס מולוס gallikos molos beach">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Gallikos Molos" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-emerald-500/90 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+                                🚶‍♂️ 12 דק' הליכה (נמל)
+                            </span>
+                            <button onclick="toggleFavorite('Gallikos')" class="fav-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-900/60 text-slate-300 flex items-center justify-center hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart" id="fav-Gallikos"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">חוף גליקוס מולוס (Gallikos Molos)</h3>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">חוף הנמל</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                החוף הקרוב ביותר למרינה ולמרכז העיירה. חוף חולי משולב חלוקים קטנים, מים חמימים ושקטים מאד, עם קפה/בית מאפה צמוד להתרעננות קלה.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-solid fa-mug-hot text-amber-400"></i> צמוד לבתי קפה בנמל</span>
+                        <span class="text-slate-300 font-semibold">נגיש וקל</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: BOAT RENTAL ==================== -->
+        <section id="content-boats" class="tab-content hidden">
+            
+            <div class="mb-8">
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold mb-2 border border-amber-500/20">
+                    💡 חוויית החובה בסיבוטה - קפטן ליום אחד!
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">השכרת סירה ללא סקיפר (Self-Drive Boat)</h2>
+                <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+                    ביוון מותר לנהוג באופן חוקי לחלוטין בסירת מנוע עד 30 כ"ס **ללא צורך ברישיון משיט**! 
+                    הסירות בטוחות מאוד, יציבות, וכוללות הדרכה מעשית של 10-15 דקות לפני היציאה, צילונית מתקפלת, צידנית, מפת שייט מוגנת מים ומכשיר GPS.
+                </p>
+            </div>
+
+            <!-- Top Recommended Boat Companies Near Hotel -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+                <!-- Boat Company 1: Nireys / Sea Zen -->
+                <div class="glass-card p-6 rounded-2xl border-2 border-ionian-500/40 relative">
+                    <span class="absolute -top-3 right-6 bg-ionian-500 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full shadow">
+                        ⭐ המומלצת ביותר! (2 דק' נסיעה מהמלון)
+                    </span>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-ionian-500/20 text-ionian-400 flex items-center justify-center font-black text-2xl">
+                            🛥️
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Nireys & Sea Zen Boat Rentals</h3>
+                            <p class="text-xs text-slate-400">מיקום: נמל סיבוטה (כ-1.2 ק"מ מהמלון, דקה וחצי נסיעה)</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                        החברה הוותיקה והמובילה בסיבוטה (פועלת מ-1993). צי סירות 30HP חדיש, שמור ומתוחזק היטב. צוות אדיב מאוד שמסביר בדיוק איפה לעגון, איזה מפרצים סודיים לבקר, ואיך להשתמש בעוגן.
+                    </p>
+                    <div class="space-y-2 mb-6 text-xs text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>אין צורך ברישיון (מנוע 30HP עוצמתי ויציב)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>כולל הדרכת שיט מלאה בנמל + תמיכה בטלפון/קשר בלייב</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>כולל צילונית (Bimini top), צידנית קירור, מפת מפרצים וציוד שנורקל</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">מחיר ממוצע: <strong class="text-white">€100 - €150</strong> / יום + דלק</span>
+                        <a href="https://nireyssivota.com" target="_blank" rel="noopener" class="bg-ionian-600 hover:bg-ionian-500 text-white font-bold px-4 py-2 rounded-xl transition-colors">
+                            אתר החברה והזמנה ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Boat Company 2: Sivota Rent a Boat / Dolphin -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-2xl">
+                            ⚓
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Sivota Rent a Boat / Dolphin</h3>
+                            <p class="text-xs text-slate-400">מיקום: במרכז המרינה של סיבוטה</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                        חברה מצוינת נוספת המציעה סירות ריב (RIB) וסירות פיברגלס ללא רישיון. אפשרות להשכרה לחצי יום (4 שעות) או יום שלם (09:00 עד 18:00).
+                    </p>
+                    <div class="space-y-2 mb-6 text-xs text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>אפשרות להשכרה חצי יום (בוקר 09:00-13:30 / אחה"צ)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>מערכת מוזיקה Bluetooth בחלק מהסירות</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>ציוד בטיחות מלא לילדים ומבוגרים</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">מחיר ממוצע: <strong class="text-white">€80 - €140</strong> / יום + דלק</span>
+                        <a href="https://sivotarentaboat.gr" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700 text-ionian-400 font-bold px-4 py-2 rounded-xl border border-slate-700 transition-colors">
+                            אתר החברה ↗
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Boat Day Itinerary Checklist -->
+            <div class="glass-card p-6 rounded-2xl border border-slate-800">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-route text-ionian-500"></i> מסלול השייט המומלץ ליום השכרת הסירה
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-ionian-400 font-extrabold text-sm block mb-1">תחנה 1 | 09:30</span>
+                        <h4 class="font-bold text-white mb-1">הדרכה ויציאה מהנמל</h4>
+                        <p class="text-slate-400">מגיעים לנמל סיבוטה, עוברים הדרכה קצרה ומפליגים דרומה לכיוון האיים.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-ionian-400 font-extrabold text-sm block mb-1">תחנה 2 | 10:15</span>
+                        <h4 class="font-bold text-white mb-1">חוף Pisina (הלגונה הכחולה)</h4>
+                        <p class="text-slate-400">מגיעים ראשונים ללגונה לפני הספינות הגדולות! עוגנים במים הצלולים ושוחים.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-ionian-400 font-extrabold text-sm block mb-1">תחנה 3 | 12:30</span>
+                        <h4 class="font-bold text-white mb-1">מערות Diapori & חוף Agia Paraskevi</h4>
+                        <p class="text-slate-400">שייט דרך המערות הכחולות ועגינה ליד האי הקטן עם הכנסייה להפסקת צהריים/סנדוויצ'ים בסירה.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-ionian-400 font-extrabold text-sm block mb-1">תחנה 4 | 15:30</span>
+                        <h4 class="font-bold text-white mb-1">מפרצים נסתרים בדרך חזרה</h4>
+                        <p class="text-slate-400">עוצרים במפרץ Karvouno (ממש מול המלון שלכם!) לעוד טבילה אחרונה ומחזירים את הסירה ב-17:30.</p>
+                    </div>
+                </div>
+
+                <!-- Tips Box -->
+                <div class="mt-6 bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl flex items-start gap-3 text-xs text-amber-200">
+                    <i class="fa-solid fa-circle-info text-amber-400 text-lg mt-0.5"></i>
+                    <div>
+                        <strong class="text-amber-400 block mb-0.5">טיפים חשובים לשייט:</strong>
+                        1. מומלץ להזמין את הסירה <strong>מראש לפני הטיסה</strong> כי בעונת השיא הסירות ללא סקיפר אוזלות במהירות.<br>
+                        2. קחו איתכם: קרם הגנה, משקפי שמש, מגבות, מים, פירות/חטיפים וצידנית (החברה מספקת צידנית, תבקשו קרח תחילה).<br>
+                        3. עלות הדלק משולמת בנפרד בסוף היום לפי הצריכה בפועל (בדרך כלל כ-30-50 אירו).
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 3: RESTAURANTS ==================== -->
+        <section id="content-restaurants" class="tab-content hidden">
+            
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-1">מסעדות חובה בסיבוטה והסביבה</h2>
+                <p class="text-xs text-slate-400">נבחרו לפי איכות המזון, האווירה והקרבה למלון Sivota Deamaris</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Restaurant 1: Karvouno Restaurant -->
+                <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Karvouno Restaurant" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-emerald-500 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-md shadow">
+                                🚶‍♂️ 5 דק' הליכה מהמלון!
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Karvouno Restaurant</h3>
+                                <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-1 rounded border border-amber-500/30">שף & שקיעה 🌅</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                המסעדה הצמודה לחוף קרבונו ממש מתחת למלון! מסעדת יוקרה עם דגים טריים, פירות ים, בשרים משובחים ומטבח יווני-ים תיכוני מודרני ברמה הגבוהה ביותר. נוף מרהיב לשקיעה.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs">
+                        <span class="text-slate-400">סגנון: <strong class="text-white">יוקרתי / פירות ים</strong></span>
+                        <span class="text-amber-400 font-bold">€€€€</span>
+                    </div>
+                </div>
+
+                <!-- Restaurant 2: Filakas Restaurant -->
+                <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Filakas Restaurant" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow">
+                                🚗 2 דק' נסיעה / 12 דק' הליכה
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Filakas Restaurant</h3>
+                                <span class="text-xs bg-ionian-500/20 text-ionian-300 px-2 py-1 rounded border border-ionian-500/30">נוף מרהיב לנמל</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                שוכנת בנקודה הגבוהה ביותר בקצה הנמל. תצפית פנורמית מהממת על כל המפרץ והאיים. מגישה מנות פסטה פירות ים נהדרות, דגים טריים ויינות יווניים מעולים.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs">
+                        <span class="text-slate-400">סגנון: <strong class="text-white">ים-תיכוני גורמה</strong></span>
+                        <span class="text-amber-400 font-bold">€€€</span>
+                    </div>
+                </div>
+
+                <!-- Restaurant 3: Stavros Fish Taverna -->
+                <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80" alt="Stavros Fish Taverna" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow">
+                                🚗 2 דק' נסיעה (נמל סיבוטה)
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Stavros Fish Taverna</h3>
+                                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded border border-emerald-500/30">טברנת דגים מוסמכת 🐟</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                הטברנה האגדית והוותיקה ביותר בנמל סיבוטה! כאן אוכלים דגים טריים שנלכדו באותו הבוקר ונשקלים מולכם, תמנון בגריל, קלמרי פריך וסלט יווני מופלא.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs">
+                        <span class="text-slate-400">סגנון: <strong class="text-white">טברנת דגים אותנטית</strong></span>
+                        <span class="text-amber-400 font-bold">€€ - €€€</span>
+                    </div>
+                </div>
+
+                <!-- Restaurant 4: Taverna Ionion -->
+                <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Taverna Ionion" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow">
+                                🚗 2 דק' נסיעה (נמל)
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Taverna Ionion</h3>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">יווני מסורתי ביתי</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                אם בא לכם אוכל יווני ביתי, חם ומנחם: מוסקה קלאסית, קלפטיקו (בשר כבש בבישול איטי), גירוס איכותי, ומזטים יווניים מעולים במחירים הוגנים מאד.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs">
+                        <span class="text-slate-400">סגנון: <strong class="text-white">מטבח יווני מסורתי</strong></span>
+                        <span class="text-amber-400 font-bold">€€</span>
+                    </div>
+                </div>
+
+                <!-- Restaurant 5: Mega Ammos Beach Taverna (Rodia) -->
+                <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Mega Ammos Taverna" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow">
+                                🚗 6 דק' נסיעה (בחוף מגה אמוס)
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Taverna Rodia (Mega Ammos)</h3>
+                                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded border border-emerald-500/30">צהריים מול הים 🏖️</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                המקום המושלם לארוחת צהריים במהלך יום חוף! יושבים בצל עצי הזית ממש מול גלי הים, עם בירה קרה, סרדינים כבושים/בגריל, צ'יפס ביתי וסלט יווני עשיר.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 border-t border-slate-800/60 mt-auto flex items-center justify-between text-xs">
+                        <span class="text-slate-400">סגנון: <strong class="text-white">טברנת חוף אוורירית</strong></span>
+                        <span class="text-amber-400 font-bold">€€</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 4: ITINERARY ==================== -->
+        <section id="content-itinerary" class="tab-content hidden">
+            
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-1">תוכנית מומלצת ל-4 לילות (בקצב מפנק)</h2>
+                <p class="text-xs text-slate-400">מסלול בנוי היטב המשלב חופים ברגל, יום שייט בסירה, ונסיעות קצרות</p>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Day 1 -->
+                <div class="glass-card p-6 rounded-2xl border-r-4 border-ionian-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold px-3 py-1 bg-ionian-500/20 text-ionian-400 rounded-full border border-ionian-500/30">
+                            יום 1: הגעה, נחיתה רכה וחופים בהליכה
+                        </span>
+                        <span class="text-xs text-slate-400">הליכה קצרה</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li>• <strong>אחה"צ:</strong> צ'ק-אין במלון Sivota Deamaris, התרעננות בבריכת ה-Infinity של המלון.</li>
+                        <li>• <strong>לפני השקיעה:</strong> הליכה קצרה של 8 דקות לחוף <strong>Karvouno Beach</strong> לטבילה ראשונה בים היוני השקט.</li>
+                        <li>• <strong>ערב:</strong> ארוחת ערב רומנטית ראשונה במסעדת השף <strong>Karvouno Restaurant</strong> ממש ליד המלון מול השקיעה.</li>
+                    </ul>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="glass-card p-6 rounded-2xl border-r-4 border-amber-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full border border-amber-500/30">
+                            יום 2: יום השייט הגדול בסירה ללא סקיפר (השיא של הטיול!) 🚤
+                        </span>
+                        <span class="text-xs text-amber-400 font-semibold">יום שייט מלא</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li>• <strong>09:15:</strong> הליכה/נסיעה קצרה לשיא המרינה אל חברת <strong>Nireys Boat Rental</strong>.</li>
+                        <li>• <strong>10:00 - 13:00:</strong> הפלגה ישירה לחוף <strong>Pisina (הלגונה הכחולה)</strong> – עגינה במים הטורקיז המשגעים ושחייה במים הצלולים.</li>
+                        <li>• <strong>13:30:</strong> שייט בין מערות <strong>Diapori</strong>, עגינה במפרצונים נסתרים ואכילת נשנושים ופירות בסירה.</li>
+                        <li>• <strong>17:30:</strong> החזרת הסירה בנמל, חזרה למלון למנוחה.</li>
+                        <li>• <strong>ערב:</strong> ארוחת ערב בטברנה האותנטית <strong>Stavros Fish Taverna</strong> בנמל סיבוטה (דגים טריים לפי משקל).</li>
+                    </ul>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="glass-card p-6 rounded-2xl border-r-4 border-emerald-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">
+                            יום 3: Bella Vraka + חופים בנסיעה קצרה
+                        </span>
+                        <span class="text-xs text-slate-400">נסיעה קצרה (5-10 דק')</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li>• <strong>בוקר:</strong> הליכה לחוף האייקוני <strong>Bella Vraka</strong> – חציית לשון החול ברגל במים הרדודים אל האי Mourtemeno.</li>
+                        <li>• <strong>צהריים:</strong> נסיעה קצרה (6 דק') לחוף <strong>Mega Ammos</strong> – מיטות שיזוף וארוחת צהריים מפנקת בטברנת Rodia בצל הזיתים.</li>
+                        <li>• <strong>אחה"צ:</strong> קפיצה לחוף הטרנדי <strong>Mikri Ammos</strong> לקוקטייל שקיעה בביץ' בר.</li>
+                        <li>• <strong>ערב:</strong> ארוחת ערב במסעדת <strong>Filakas</strong> בנמל עם תצפית נוף מרהיבה.</li>
+                    </ul>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="glass-card p-6 rounded-2xl border-r-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30">
+                            יום 4: אגיה פרסקבי, זביה וסיבוב שופינג בנמל
+                        </span>
+                        <span class="text-xs text-slate-400">יום רגוע ופסטורלי</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li>• <strong>בוקר:</strong> נסיעה (12 דק') לחוף <strong>Agia Paraskevi</strong> ושחייה אל האי הקטן עם הכנסייה הציורית.</li>
+                        <li>• <strong>צהריים:</strong> עצירה בחוף <strong>Zavia</strong> המוקף עצי זית וצל טבעי.</li>
+                        <li>• <strong>אחה"צ:</strong> טיול רגלי בטיילת הנמל של סיבוטה, גלידה יוונית איכותית ושופינג מזכרות.</li>
+                        <li>• <strong>ערב:</strong> ארוחת סיום חגיגית בטברנה <strong>Ionion</strong> או ערב רגוע במלון דמאריס.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>מדריך חופשה מותאם אישית – Sivota Deamaris Luxury Boutique Hotel 🇬🇷</p>
+            <div class="flex items-center gap-4">
+                <button onclick="window.print()" class="hover:text-ionian-400 transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-print"></i> הדפס מדריך
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('active-tab');
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+        }
+
+        // Beach Filtering Logic
+        function filterBeaches(category) {
+            document.querySelectorAll('.beach-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-ionian-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById('beach-filter-' + category);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-ionian-600', 'text-white');
+                activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            }
+
+            const cards = document.querySelectorAll('.beach-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Real-time Search Logic
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const beachCards = document.querySelectorAll('.beach-card');
+
+            beachCards.forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                if (name.toLowerCase().includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Favorites / Heart Toggle System
+        function toggleFavorite(id) {
+            const icon = document.getElementById('fav-' + id);
+            if (!icon) return;
+
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid', 'text-red-500');
+                localStorage.setItem('fav_' + id, 'true');
+            } else {
+                icon.classList.remove('fa-solid', 'text-red-500');
+                icon.classList.add('fa-regular');
+                localStorage.removeItem('fav_' + id);
+            }
+        }
+
+        // Load Saved Favorites on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            ['Karvouno', 'BellaVraka', 'Pisina', 'MikriAmmos', 'MegaAmmos', 'AgiaParaskevi', 'Diapori', 'Zavia', 'Gallikos'].forEach(id => {
+                if (localStorage.getItem('fav_' + id) === 'true') {
+                    const icon = document.getElementById('fav-' + id);
+                    if (icon) {
+                        icon.classList.remove('fa-regular');
+                        icon.classList.add('fa-solid', 'text-red-500');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
